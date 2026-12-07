@@ -12,6 +12,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var d = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (d && d.configurable && !d.set && !d.writable && typeof d.get === 'function') {
+            var origGet = d.get;
+            var customFetch;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: d.enumerable !== false,
+              get: function () {
+                return customFetch !== undefined ? customFetch : origGet.call(window);
+              },
+              set: function (val) {
+                customFetch = val;
+              },
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-white text-[#0b1c30] antialiased selection:bg-[#d1e4ff] selection:text-[#051d32]">
     <div id="root"></div>

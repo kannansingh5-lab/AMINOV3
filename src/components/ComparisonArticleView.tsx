@@ -302,13 +302,14 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
               repair rather than converted into metabolic waste or glucose. If you want to
               see how a clinical-grade formula puts this ratio into practice, you can
               explore our full breakdown of{' '}
-              <button
-                type="button"
-                onClick={() => onNavigate('review')}
-                className="font-semibold text-[#d07100] underline underline-offset-4 hover:opacity-80 transition-opacity cursor-pointer text-left"
+              <a
+                href={OFFICIAL_OFFER_URL}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                className="font-semibold text-[#d07100] underline underline-offset-4 hover:opacity-80 transition-opacity"
               >
                 Advanced Amino Formula™ here
-              </button>
+              </a>
               .
             </p>
           </div>
@@ -449,21 +450,21 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
                 money-back guarantee.
               </p>
               <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('review')}
-                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-[#d07100] hover:bg-[#E86F1C] text-white font-display text-[14px] font-bold transition-colors duration-200 shadow-sm cursor-pointer whitespace-nowrap"
-                >
-                  Read the Full 2026 Product Review →
-                </button>
                 <a
                   href={OFFICIAL_OFFER_URL}
                   target="_blank"
                   rel="nofollow sponsored noopener noreferrer"
-                  className="inline-flex items-center justify-center px-4 py-3 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#F6F8FB] font-display text-[14px] font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-[#d07100] hover:bg-[#E86F1C] text-white font-display text-[14px] font-bold transition-colors duration-200 shadow-sm whitespace-nowrap"
                 >
-                  Check Bundle Availability
+                  Read the Full 2026 Product Review →
                 </a>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('review')}
+                  className="inline-flex items-center justify-center px-4 py-3 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#F6F8FB] font-display text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  View Formula &amp; Bundle Breakdown
+                </button>
               </div>
             </div>
           </div>
