@@ -1,0 +1,6 @@
+{
+  "name": "VitalPulse Health Reviews — EAA vs. Whey Protein Guide",
+  "description": "Independent nutrition and healthy aging guide comparing free-form Essential Amino Acids vs. whey protein after 40, with a full 2026 Advanced Amino Formula™ clinical breakdown.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
