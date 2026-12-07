@@ -49,17 +49,19 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
             <p>
               For decades, whey protein shakes have been the default recommendation for
               anyone looking to build or preserve lean muscle. However, as adults cross the
-              age of 40, the body’s metabolic efficiency begins to shift. Many people find
-              that the same scoop of protein powder that worked in their twenties now
-              causes bloating, sluggish digestion, or diminishing returns in strength and
-              recovery.
+              age of 40, the body’s metabolic efficiency begins to shift, raising a key
+              question: between free-form essential amino acids and whey protein, which
+              supports muscle better after 40?
             </p>
             <p>
-              Clinical nutrition research increasingly points toward free-form Essential
-              Amino Acids (EAAs) as a targeted alternative. By delivering the exact
-              building blocks required for muscle protein synthesis without the digestive
-              overhead of whole dairy proteins, EAAs offer a distinct physiological
-              advantage for aging muscles. Here is how both options compare.
+              Many people find that the same scoop of protein powder that worked in their
+              twenties now causes bloating, sluggish digestion, or diminishing returns in
+              strength and recovery. Clinical nutrition research increasingly points toward
+              free-form Essential Amino Acids (EAAs) as a targeted alternative. By
+              delivering the exact building blocks required for muscle protein synthesis
+              without the digestive overhead of whole dairy proteins, EAAs offer better
+              bioavailability and a distinct physiological advantage for aging muscles. Here
+              is how both options compare.
             </p>
           </div>
 
