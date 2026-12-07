@@ -25,19 +25,6 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12" id="article-top">
-      {/* Editorial & Commercial Disclosure */}
-      <aside className="bg-[#eff4ff] border border-[#c4c6cd] rounded-lg p-4 sm:p-5 mb-8">
-        <p className="text-[14px] leading-[21px] text-[#43474d]">
-          <strong className="font-semibold text-[#0b1c30]">
-            Editorial &amp; Commercial Disclosure:
-          </strong>{' '}
-          This guide is independently researched for educational purposes. We may earn a
-          commission if you purchase through links on this page, at no additional cost to
-          you. Always consult a qualified healthcare provider before starting any new
-          supplement regimen.
-        </p>
-      </aside>
-
       <article>
         <header className="mb-10">
           {/* Clean unboxed metadata row */}
@@ -75,6 +62,39 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
               advantage for aging muscles. Here is how both options compare.
             </p>
           </div>
+
+          <nav
+            aria-label="In this guide"
+            className="mt-6 pt-4 border-t border-[#c4c6cd] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] font-display font-semibold text-[#4c6079]"
+          >
+            <span className="text-[#0e243a]">In this guide:</span>
+            <a href="#why-protein-changes" className="hover:text-[#0e243a] underline underline-offset-4">
+              Why Needs Change After 40
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="#comparison-table" className="hover:text-[#0e243a] underline underline-offset-4">
+              Side-by-Side Comparison
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="#how-eaas-work" className="hover:text-[#0e243a] underline underline-offset-4">
+              How Free-Form EAAs Work
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="#when-to-choose" className="hover:text-[#0e243a] underline underline-offset-4">
+              Whey vs. Tablets
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/dosage-calculator"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('calculator');
+              }}
+              className="hover:text-[#0e243a] underline underline-offset-4"
+            >
+              Dosage Estimator
+            </a>
+          </nav>
         </header>
 
         {/* Lead Figure */}
@@ -92,7 +112,7 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
         </figure>
 
         {/* Section 1: Why Protein Needs Change After Age 40 */}
-        <section className="mb-10">
+        <section className="mb-10" id="why-protein-changes">
           <h2 className="font-display text-[24px] leading-[32px] md:text-[32px] md:leading-[40px] font-bold tracking-[-0.02em] text-[#0e243a] mb-4">
             Why Protein Needs Change After Age 40
           </h2>
@@ -271,19 +291,22 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
               Want to estimate your daily tablet target vs. whey scoops based on age and
               weight?
             </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('calculator')}
-              className="inline-flex items-center gap-1.5 text-[14px] font-display font-bold text-[#0e243a] hover:text-[#d07100] transition-colors cursor-pointer whitespace-nowrap"
+            <a
+              href="/dosage-calculator"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('calculator');
+              }}
+              className="inline-flex items-center gap-1.5 text-[14px] font-display font-bold text-[#0e243a] hover:text-[#d07100] transition-colors whitespace-nowrap"
             >
               <Calculator className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Open Dosage Estimator →</span>
-            </button>
+            </a>
           </div>
         </section>
 
         {/* Section 3: How Free-Form Essential Amino Acids Work */}
-        <section className="mb-10">
+        <section className="mb-10" id="how-eaas-work">
           <h2 className="font-display text-[24px] leading-[32px] md:text-[32px] md:leading-[40px] font-bold tracking-[-0.02em] text-[#0e243a] mb-4">
             How Free-Form Essential Amino Acids Work
           </h2>
@@ -348,7 +371,7 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
         </aside>
 
         {/* Section 4: Decision Matrix */}
-        <section className="mb-12">
+        <section className="mb-12" id="when-to-choose">
           <h2 className="font-display text-[24px] leading-[32px] md:text-[32px] md:leading-[40px] font-bold tracking-[-0.02em] text-[#0e243a] mb-6">
             When to Choose Whey Protein vs. EAA Tablets
           </h2>
@@ -458,13 +481,16 @@ export function ComparisonArticleView({ onNavigate }: ComparisonArticleViewProps
                 >
                   Read the Full 2026 Product Review →
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('review')}
-                  className="inline-flex items-center justify-center px-4 py-3 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#F6F8FB] font-display text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                <a
+                  href="/review"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('review');
+                  }}
+                  className="inline-flex items-center justify-center px-4 py-3 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#F6F8FB] font-display text-[14px] font-semibold transition-colors whitespace-nowrap"
                 >
                   View Formula &amp; Bundle Breakdown
-                </button>
+                </a>
               </div>
             </div>
           </div>

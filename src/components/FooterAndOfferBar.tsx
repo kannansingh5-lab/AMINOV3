@@ -19,33 +19,72 @@ export function FooterAndOfferBar({ onNavigate }: FooterAndOfferBarProps) {
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/15">
-            <span className="font-display text-sm font-bold text-white">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('article');
+              }}
+              className="font-display text-sm font-bold text-white hover:text-[#d1e4ff] transition-colors"
+            >
               VitalPulse Health Reviews
-            </span>
-            <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#d1e4ff]">
-              <button
-                type="button"
-                onClick={() => onNavigate('article')}
-                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+            </a>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#d1e4ff]"
+            >
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('article');
+                }}
+                className="hover:text-white transition-colors whitespace-nowrap"
               >
                 EAA vs. Whey Guide
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('review')}
-                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+              </a>
+              <a
+                href="/review"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('review');
+                }}
+                className="hover:text-white transition-colors whitespace-nowrap"
               >
                 2026 Product Review
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('calculator')}
-                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+              </a>
+              <a
+                href="/dosage-calculator"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('calculator');
+                }}
+                className="hover:text-white transition-colors whitespace-nowrap"
               >
                 Dosage Estimator
-              </button>
-            </div>
+              </a>
+              <a
+                href="/#comparison-table"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('article', 'comparison-table');
+                }}
+                className="hover:text-white transition-colors whitespace-nowrap"
+              >
+                Comparison Table
+              </a>
+            </nav>
           </div>
+
+          <p className="text-[14px] leading-[21px] text-[#eaf1ff]">
+            <strong className="font-semibold text-white">
+              Editorial &amp; Commercial Disclosure:
+            </strong>{' '}
+            This guide is independently researched for educational purposes. We may earn a
+            commission if you purchase through links on this page, at no additional cost to
+            you. Always consult a qualified healthcare provider before starting any new
+            supplement regimen.
+          </p>
 
           <p className="text-[14px] leading-[21px] text-[#eaf1ff]">
             <strong className="font-semibold text-white">FDA Health Disclaimer:</strong>{' '}

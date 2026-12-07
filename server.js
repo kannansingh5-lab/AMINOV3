@@ -12,6 +12,15 @@ async function createServer() {
   const port = Number(process.env.PORT) || 3e3;
   const isProd = process.env.NODE_ENV === "production";
   app.use(express.json());
+  app.use((req, res, next) => {
+    const rawHost = (req.headers["x-forwarded-host"] || req.headers.host || "").toString().split(",")[0].trim();
+    if (rawHost.toLowerCase().startsWith("www.")) {
+      const canonicalHost = rawHost.slice(4);
+      const protoHeader = (req.headers["x-forwarded-proto"] || req.protocol || "https").toString().split(",")[0].trim();
+      return res.redirect(301, `${protoHeader}://${canonicalHost}${req.originalUrl}`);
+    }
+    next();
+  });
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok", service: "vitalpulse-amino-guide" });
   });

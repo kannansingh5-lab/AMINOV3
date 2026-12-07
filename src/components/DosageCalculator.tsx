@@ -44,14 +44,17 @@ export function DosageCalculator({ onNavigate }: DosageCalculatorProps) {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div className="mb-6">
-        <button
-          type="button"
-          onClick={() => onNavigate('article')}
-          className="inline-flex items-center gap-1.5 text-[14px] font-display font-semibold text-[#4c6079] hover:text-[#0e243a] transition-colors cursor-pointer"
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('article');
+          }}
+          className="inline-flex items-center gap-1.5 text-[14px] font-display font-semibold text-[#4c6079] hover:text-[#0e243a] transition-colors"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Back to EAA vs. Whey Protein Comparison Guide</span>
-        </button>
+        </a>
       </div>
 
       <header className="mb-8">
@@ -276,13 +279,16 @@ export function DosageCalculator({ onNavigate }: DosageCalculatorProps) {
             >
               Check Official Discount &amp; Bundles →
             </a>
-            <button
-              type="button"
-              onClick={() => onNavigate('review')}
-              className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#F6F8FB] font-display text-[13px] font-semibold transition-colors cursor-pointer"
+            <a
+              href="/review"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('review');
+              }}
+              className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#F6F8FB] font-display text-[13px] font-semibold transition-colors"
             >
               View 2026 Product Review &amp; 8-Amino Matrix
-            </button>
+            </a>
           </div>
         </section>
       </div>

@@ -5,9 +5,45 @@ import { FooterAndOfferBar } from './components/FooterAndOfferBar';
 import { Header, type ActiveScreen } from './components/Header';
 import { ProductReviewView } from './components/ProductReviewView';
 
+function screenFromPath(pathname: string): ActiveScreen {
+  if (pathname.startsWith('/review')) return 'review';
+  if (pathname.startsWith('/dosage-calculator')) return 'calculator';
+  return 'article';
+}
+
+function pathFromScreen(screen: ActiveScreen, sectionId?: string): string {
+  const base =
+    screen === 'review'
+      ? '/review'
+      : screen === 'calculator'
+        ? '/dosage-calculator'
+        : '/';
+  return sectionId ? `${base}#${sectionId}` : base;
+}
+
+const TITLES: Record<ActiveScreen, string> = {
+  article: 'Essential Amino Acids vs. Whey Protein After 40 Guide',
+  review: 'Advanced Amino Formula™ 2026 Review & Bundle Pricing',
+  calculator: 'Daily Protein & EAA Dosage Estimator After 40',
+};
+
 export default function App() {
-  const [activeScreen, setActiveScreen] = useState<ActiveScreen>('article');
+  const [activeScreen, setActiveScreen] = useState<ActiveScreen>(() =>
+    typeof window !== 'undefined' ? screenFromPath(window.location.pathname) : 'article'
+  );
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    document.title = TITLES[activeScreen];
+  }, [activeScreen]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveScreen(screenFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +62,10 @@ export default function App() {
   }, [activeScreen]);
 
   const handleNavigate = (screen: ActiveScreen, sectionId?: string) => {
+    const targetUrl = pathFromScreen(screen, sectionId);
+    if (window.location.pathname + window.location.hash !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
+    }
     setActiveScreen(screen);
     requestAnimationFrame(() => {
       if (sectionId) {
@@ -56,34 +96,35 @@ export default function App() {
 
       {/* Mobile screen switcher for narrow viewports */}
       <div className="md:hidden border-b border-[#c4c6cd] bg-[#F6F8FB] px-4 py-2">
-        <div
-          role="tablist"
+        <nav
           aria-label="Guide sections"
           className="grid grid-cols-3 gap-1 bg-[#eff4ff] p-1 rounded-lg border border-[#c4c6cd]"
         >
           {(
             [
-              { id: 'article', label: 'Comparison' },
-              { id: 'review', label: '2026 Review' },
-              { id: 'calculator', label: 'Dosage Tool' },
+              { id: 'article', href: '/', label: 'Comparison' },
+              { id: 'review', href: '/review', label: '2026 Review' },
+              { id: 'calculator', href: '/dosage-calculator', label: 'Dosage Tool' },
             ] as const
           ).map((tab) => (
-            <button
+            <a
               key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={activeScreen === tab.id}
-              onClick={() => handleNavigate(tab.id)}
-              className={`py-1.5 px-2 text-xs font-display font-bold rounded-md whitespace-nowrap truncate transition-colors cursor-pointer ${
+              href={tab.href}
+              aria-current={activeScreen === tab.id ? 'page' : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigate(tab.id);
+              }}
+              className={`py-1.5 px-2 text-xs font-display font-bold text-center rounded-md whitespace-nowrap truncate transition-colors ${
                 activeScreen === tab.id
                   ? 'bg-white text-[#0e243a] shadow-sm'
                   : 'text-[#43474d]'
               }`}
             >
               {tab.label}
-            </button>
+            </a>
           ))}
-        </div>
+        </nav>
       </div>
 
       <div className="flex-1">

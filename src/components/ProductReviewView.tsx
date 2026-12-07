@@ -39,14 +39,17 @@ export function ProductReviewView({ onNavigate }: ProductReviewViewProps) {
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       {/* Return link to EAA vs. Whey Comparison */}
       <div className="mb-6">
-        <button
-          type="button"
-          onClick={() => onNavigate('article')}
-          className="inline-flex items-center gap-1.5 text-[14px] font-display font-semibold text-[#4c6079] hover:text-[#0e243a] transition-colors cursor-pointer"
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('article');
+          }}
+          className="inline-flex items-center gap-1.5 text-[14px] font-display font-semibold text-[#4c6079] hover:text-[#0e243a] transition-colors"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Back to EAA vs. Whey Protein Comparison Guide</span>
-        </button>
+        </a>
       </div>
 
       <aside className="bg-[#eff4ff] border border-[#c4c6cd] rounded-lg p-4 sm:p-5 mb-8">
@@ -124,14 +127,17 @@ export function ProductReviewView({ onNavigate }: ProductReviewViewProps) {
               >
                 Check Official Discount &amp; Availability →
               </a>
-              <button
-                type="button"
-                onClick={() => onNavigate('calculator')}
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#eff4ff] font-display text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              <a
+                href="/dosage-calculator"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('calculator');
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-lg bg-white border border-[#c4c6cd] text-[#0e243a] hover:bg-[#eff4ff] font-display text-[14px] font-semibold transition-colors whitespace-nowrap"
               >
                 <Calculator className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Estimate Your Daily Dose</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
