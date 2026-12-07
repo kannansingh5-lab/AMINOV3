@@ -80,6 +80,12 @@ export function Header({ activeScreen, onNavigate }: HeaderProps) {
           >
             Bundle Pricing
           </a>
+          <a
+            href="/blog.html"
+            className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d1e4ff] rounded"
+          >
+            Guides
+          </a>
         </nav>
 
         {/* Zone 3: Primary CTA matching Stitch */}

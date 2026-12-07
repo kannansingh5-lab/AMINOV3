@@ -24,6 +24,13 @@ const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Compare free-form Essential Amino Acids vs. whey protein after 40 for absorption, digestion, and bloating in our 2026 Advanced Amino Formula™ guide.',
     h1: 'Essential Amino Acids vs. Whey Protein After 40: Which Supports Muscle Better?',
   },
+  '/essential-amino-acids-vs-whey-protein.html': {
+    path: '/essential-amino-acids-vs-whey-protein.html',
+    title: 'Essential Amino Acids vs. Whey Protein After 40 Guide',
+    description:
+      'Compare free-form Essential Amino Acids vs. whey protein after 40 for absorption, digestion, and bloating in our 2026 Advanced Amino Formula™ guide.',
+    h1: 'Essential Amino Acids vs. Whey Protein After 40: Which Supports Muscle Better?',
+  },
   '/review': {
     path: '/review',
     title: 'Advanced Amino Formula™ 2026 Review & Bundle Pricing',
