@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Essential Amino Acids vs. Whey Protein After 40: Which Supports Muscle Better?</title>
-    <meta name="description" content="Independent nutrition and healthy aging guide comparing free-form Essential Amino Acids vs. whey protein after 40, with a full 2026 Advanced Amino Formula™ review." />
-    <meta property="og:title" content="Essential Amino Acids vs. Whey Protein After 40: Which Supports Muscle Better?" />
-    <meta property="og:description" content="Compare digestion speed, net nitrogen utilization, caloric load, and digestive tolerance for adults over 40." />
+    <title>Essential Amino Acids vs. Whey Protein After 40 Guide</title>
+    <meta name="description" content="Compare free-form Essential Amino Acids vs. whey protein after 40 for absorption, digestion, and bloating in our 2026 Advanced Amino Formula™ guide." />
+    <meta property="og:title" content="Essential Amino Acids vs. Whey Protein After 40 Guide" />
+    <meta property="og:description" content="Compare free-form Essential Amino Acids vs. whey protein after 40 for absorption, digestion, and bloating in our 2026 Advanced Amino Formula™ guide." />
     <meta property="og:type" content="article" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,13 +15,24 @@
     <script>
       (function () {
         try {
-          var d = Object.getOwnPropertyDescriptor(window, 'fetch');
-          if (d && d.configurable && !d.set && !d.writable && typeof d.get === 'function') {
-            var origGet = d.get;
+          var own = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (!own) {
+            var proto = Object.getPrototypeOf(window);
+            var protoDesc = proto ? Object.getOwnPropertyDescriptor(proto, 'fetch') : null;
+            if (protoDesc && protoDesc.get && !protoDesc.set && typeof window.fetch === 'function') {
+              Object.defineProperty(window, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                writable: true,
+                value: window.fetch,
+              });
+            }
+          } else if (own.configurable && !own.set && !own.writable && typeof own.get === 'function') {
+            var origGet = own.get;
             var customFetch;
             Object.defineProperty(window, 'fetch', {
               configurable: true,
-              enumerable: d.enumerable !== false,
+              enumerable: own.enumerable !== false,
               get: function () {
                 return customFetch !== undefined ? customFetch : origGet.call(window);
               },
