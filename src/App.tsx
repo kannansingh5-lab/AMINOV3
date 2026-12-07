@@ -38,8 +38,22 @@ export default function App() {
   }, [activeScreen]);
 
   useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(hash);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+    };
+    scrollToHash();
+
     const onPopState = () => {
       setActiveScreen(screenFromPath(window.location.pathname));
+      scrollToHash();
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);

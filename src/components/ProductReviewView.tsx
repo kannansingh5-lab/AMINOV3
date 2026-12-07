@@ -139,12 +139,34 @@ export function ProductReviewView({ onNavigate }: ProductReviewViewProps) {
                 <span>Estimate Your Daily Dose</span>
               </a>
             </div>
+
+            <nav
+              aria-label="In this review"
+              className="mt-6 pt-4 border-t border-[#c4c6cd] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] font-display font-semibold text-[#4c6079]"
+            >
+              <span className="text-[#0e243a]">Jump to:</span>
+              <a href="#nnu-benchmark" className="hover:text-[#0e243a] underline underline-offset-4">
+                99% NNU Benchmark
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="#amino-matrix" className="hover:text-[#0e243a] underline underline-offset-4">
+                8-Amino Matrix
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="#bundle-pricing" className="hover:text-[#0e243a] underline underline-offset-4">
+                Bundle Pricing
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="#faq" className="hover:text-[#0e243a] underline underline-offset-4">
+                FAQ
+              </a>
+            </nav>
           </div>
         </div>
       </section>
 
       {/* Net Nitrogen Utilization Benchmark */}
-      <section className="mb-10">
+      <section className="mb-10" id="nnu-benchmark">
         <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-[-0.02em] text-[#0e243a] mb-3">
           Net Nitrogen Utilization (NNU): Where the Protein Actually Goes
         </h2>
@@ -180,7 +202,7 @@ export function ProductReviewView({ onNavigate }: ProductReviewViewProps) {
       </section>
 
       {/* 8 Essential Amino Acids Profile Matrix */}
-      <section className="mb-10">
+      <section className="mb-10" id="amino-matrix">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-[-0.02em] text-[#0e243a]">
             Inside the 8 Essential Amino Acid Matrix
@@ -337,7 +359,7 @@ export function ProductReviewView({ onNavigate }: ProductReviewViewProps) {
       </section>
 
       {/* Clinical FAQ Accordion */}
-      <section className="mb-8">
+      <section className="mb-8" id="faq">
         <h2 className="font-display text-[24px] leading-[32px] font-bold tracking-[-0.02em] text-[#0e243a] mb-4">
           Frequently Asked Questions
         </h2>
